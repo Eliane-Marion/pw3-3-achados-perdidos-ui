@@ -1,0 +1,19 @@
+<h2>{{id === null ? 'Cadastrar item' : 'Editar item'}}</h2>
+<p class="error" role="alert" *ngIf="erro">{{erro}}</p>
+<p *ngIf="carregando">Carregando registro...</p>
+<form [formGroup]="form" (ngSubmit)="salvar()" *ngIf="!carregando && !falhaCarga">
+  <label>Nome do item<input formControlName="nomeItem" placeholder="Ex.: Guarda-chuva" maxlength="255"></label>
+  <small *ngIf="form.controls.nomeItem.touched && form.controls.nomeItem.invalid">Informe um nome válido (até 255 caracteres).</small>
+  <label>Local encontrado<input formControlName="localEncontrado" placeholder="Ex.: Biblioteca" maxlength="255"></label>
+  <small *ngIf="form.controls.localEncontrado.touched && form.controls.localEncontrado.invalid">Informe um local válido.</small>
+  <label>Data do achado<input type="date" formControlName="dataAchado"></label>
+  <small *ngIf="form.controls.dataAchado.touched && form.controls.dataAchado.invalid">Campo obrigatório.</small>
+  <label>Status<select disabled><option>{{status}}</option></select></label>
+  <p class="muted">O status é alterado pela ação da listagem, seguindo a regra de negócio.</p>
+  <ng-container *ngIf="id !== null">
+    <label>Descrição da devolução<textarea formControlName="descricaoDevolucao" rows="3" maxlength="500"></textarea></label>
+    <small *ngIf="form.controls.descricaoDevolucao.touched && form.controls.descricaoDevolucao.invalid">Máximo de 500 caracteres.</small>
+  </ng-container>
+  <div class="actions"><button type="submit" [disabled]="salvando">{{salvando ? 'Salvando...' : 'Salvar registro'}}</button><a routerLink="/">Cancelar</a></div>
+</form>
+<a *ngIf="falhaCarga" routerLink="/">Voltar à listagem</a>
